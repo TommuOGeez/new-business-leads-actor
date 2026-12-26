@@ -1,0 +1,14 @@
+{
+  "name": "new-business-registrations-leads",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "description": "New business registrations from official US state open-data portals (public domain).",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  }
+}

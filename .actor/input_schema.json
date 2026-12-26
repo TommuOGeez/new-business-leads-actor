@@ -1,0 +1,68 @@
+{
+  "title": "New business registrations input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "states": {
+      "title": "States",
+      "type": "array",
+      "description": "Which state registries to pull. OR = Oregon (rolling last month), CO = Colorado, CT = Connecticut.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": [
+          "OR",
+          "CO",
+          "CT"
+        ]
+      },
+      "default": [
+        "OR",
+        "CO",
+        "CT"
+      ]
+    },
+    "sinceDays": {
+      "title": "Registered within last N days",
+      "type": "integer",
+      "description": "Only filings with a registration date in this window. Oregon publishes only the last calendar month.",
+      "default": 30,
+      "minimum": 1,
+      "maximum": 365
+    },
+    "cities": {
+      "title": "Cities (optional)",
+      "type": "array",
+      "description": "Case-insensitive exact city match, e.g. FLORENCE, DENVER.",
+      "editor": "stringList",
+      "default": []
+    },
+    "zipPrefixes": {
+      "title": "ZIP prefixes (optional)",
+      "type": "array",
+      "description": "e.g. 974 for Lane County OR area, 802 for Denver.",
+      "editor": "stringList",
+      "default": []
+    },
+    "entityTypeContains": {
+      "title": "Entity type contains (optional)",
+      "type": "string",
+      "description": "e.g. LLC, CORPORATION, ASSUMED BUSINESS NAME.",
+      "editor": "textfield"
+    },
+    "includePersonNames": {
+      "title": "Include individual names",
+      "type": "boolean",
+      "description": "Off by default. When on, adds registrant / registered-agent personal names published in the source record. You are responsible for lawful use (CAN-SPAM, TCPA, state law).",
+      "default": false
+    },
+    "maxResults": {
+      "title": "Max results",
+      "type": "integer",
+      "default": 1000,
+      "minimum": 1,
+      "maximum": 50000
+    }
+  },
+  "required": []
+}

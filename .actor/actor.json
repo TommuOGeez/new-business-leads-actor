@@ -1,0 +1,38 @@
+{
+  "actorSpecification": 1,
+  "name": "new-business-registrations-leads",
+  "title": "New Business Registrations Leads (OR, CO, CT)",
+  "description": "Fresh new-business filings from official state open-data portals (Oregon, Colorado, Connecticut). Filter by state, city, ZIP, date and entity type. Public-domain government data, no scraping.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "./Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": [
+              "state",
+              "businessName",
+              "entityType",
+              "registrationDate",
+              "city",
+              "zip",
+              "address",
+              "naicsCode",
+              "businessEmail",
+              "registryId",
+              "sourceUrl"
+            ]
+          },
+          "display": {
+            "component": "table"
+          }
+        }
+      }
+    }
+  }
+}
